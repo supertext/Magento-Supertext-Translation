@@ -20,7 +20,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # --- Mage-OS, downloaded at build time (no Adobe Marketplace keys needed) ---------------
 FROM base AS magento
-ARG MAGEOS_VERSION=4.0.0
+ARG MAGEOS_VERSION=4.1.0
 ENV COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_MEMORY_LIMIT=-1
 RUN composer create-project --no-interaction --no-progress --no-dev \
       --repository-url=https://repo.mage-os.org/ "mage-os/project-community-edition:${MAGEOS_VERSION}" /var/www/magento \

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Added: support for Mage-OS 4.1: the demo and CI install Mage-OS 4.1.0 instead of 4.0.0 (CI still tests Mage-OS 3.6.0 too).
+
 ## 1.1.0 — 2026-11-26
 
 - Added: Indonesian, Romanian, Thai and Vietnamese (`id`, `ro`, `th`, `vi`) can be chosen as Supertext languages, all with formal and informal address (Supertext SDK 0.7.0).

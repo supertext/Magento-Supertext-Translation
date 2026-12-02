@@ -176,7 +176,7 @@ Mage-OS installs without Adobe Marketplace keys (Magento Open Source from `repo.
 ```bash
 docker run -d --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=magento mysql:8.4
 docker run -d --name es -p 9200:9200 -e discovery.type=single-node -e xpack.security.enabled=false docker.elastic.co/elasticsearch/elasticsearch:8.19.26
-composer create-project --repository-url=https://repo.mage-os.org/ mage-os/project-community-edition:4.0.0 magento
+composer create-project --repository-url=https://repo.mage-os.org/ mage-os/project-community-edition:4.1.0 magento
 cd magento
 bin/magento setup:install --base-url=http://127.0.0.1:8082/ --db-host=127.0.0.1 --db-name=magento --db-user=root \
   --db-password=root --search-engine=elasticsearch8 --elasticsearch-host=127.0.0.1 --admin-user=admin \
@@ -204,8 +204,8 @@ The module's `composer.json` requires `magento/*` packages, which aren't on Pack
 CI (`.github/workflows/ci.yml`):
 
 - **unit** (PHP 8.2, 8.3, 8.4, 8.5, 8.6; Magento itself supports up to 8.5): lint (`.php`, `.phtml`), PHPUnit, XML well-formedness, `sh -n demo/entrypoint.sh`, `./build.sh`.
-- **phpstan**: PHPStan on the module's code with Mage-OS's classes, once with Mage-OS 3.6.0 and once with 4.0.0 (see *Code quality and security checks*).
-- **magento** (Mage-OS 3.6.0 and 4.0.0): downloads Mage-OS, installs it with MySQL 8.4 and Elasticsearch 8, adds the module in `app/code`, runs `demo/setup.php` twice (the second run must change nothing, and no password may appear in the log), translates the sample product, category, page and block with `supertext:translate` against the stand-in and checks the store values, URL key and rewrite, page copy with Page Builder markup, block directives, link table and accounts; a second run must skip everything. Then it checks the Commando Center: exactly one `installed` report (plugin, key check `ok`, callback URL; never the key) reached the stand-in's fake center, the state is in the `flag` table, and the storefront's ping (through PHP's built-in server and `phpserver/router.php`) answers the challenge with `Cache-Control: no-store` (400 for a bad challenge).
+- **phpstan**: PHPStan on the module's code with Mage-OS's classes, once with Mage-OS 3.6.0 and once with 4.1.0 (see *Code quality and security checks*).
+- **magento** (Mage-OS 3.6.0 and 4.1.0): downloads Mage-OS, installs it with MySQL 8.4 and Elasticsearch 8, adds the module in `app/code`, runs `demo/setup.php` twice (the second run must change nothing, and no password may appear in the log), translates the sample product, category, page and block with `supertext:translate` against the stand-in and checks the store values, URL key and rewrite, page copy with Page Builder markup, block directives, link table and accounts; a second run must skip everything. Then it checks the Commando Center: exactly one `installed` report (plugin, key check `ok`, callback URL; never the key) reached the stand-in's fake center, the state is in the `flag` table, and the storefront's ping (through PHP's built-in server and `phpserver/router.php`) answers the challenge with `Cache-Control: no-store` (400 for a bad challenge).
 
 Unit tests worth knowing: `FileExchangeTest` (translation files: reference and file names, export with the planner's segments and the codes, HTML with one item and one store view, errors, import with another plugin, an unknown reference or store view, no ACL, `ok` written through the planner with directives unprotected, `source_changed` only with the option, `untranslated`/`invalid_markup`/`missing` never written, kept fields, a save error, files too large, invalid or without metadata), `LanguageCodesTest` (exact matches, the SDK defaults, no guessing without a default, the select's options and localized names, the setting wins, sources, `unsupported_language`), `ReportingTest` (the report and the stored state never contain the key, the SDK version reported, a state stored by the SDK 0.2 reporter kept without a new report, `installed` → `settings_saved`, `upgraded` only after a version change, a 401 reported once without a request to Supertext, nothing sent with reports off, storage errors swallowed, ping answers, `SUPERTEXT_VERSION_REPORTS`), `SupertextClientsTest` (Translation review, see *Supertext API protocol*), `SupertextTest` (codes sent as given, one message per SDK error code).
 `.github/workflows/checks.yml` and `links.yml` lint the workflows and check the links. `.github/workflows/e2e.yml` runs the end-to-end test against the real Supertext API and regenerates the docs screenshots (see *End-to-end tests*).
@@ -330,7 +330,7 @@ Before starting work in this repo, look at its open findings: code scanning aler
 - **PHPStan** (job **phpstan** in `ci.yml`, configuration `phpstan.neon`): level 5 on `Api/`, `Block/`, `Console/`, `Controller/`, `Model/`, `Observer/` and `registration.php` (not the templates, `demo/` or the tests). PHPStan has to know Magento's classes, so it runs from a Mage-OS root (no database needed) with [bitexpert/phpstan-magento](https://github.com/bitExpert/phpstan-magento), which also understands the generated factories and proxies. Locally:
 
   ```bash
-  composer create-project --no-dev --repository-url=https://repo.mage-os.org/ mage-os/project-community-edition:4.0.0 /tmp/mageos
+  composer create-project --no-dev --repository-url=https://repo.mage-os.org/ mage-os/project-community-edition:4.1.0 /tmp/mageos
   cd /tmp/mageos
   composer config allow-plugins.phpstan/extension-installer true
   composer require --dev --with-all-dependencies phpstan/phpstan:^2.1 phpstan/extension-installer bitexpert/phpstan-magento

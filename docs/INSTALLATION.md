@@ -4,13 +4,13 @@ For administrators setting up the module in a Magento 2 shop (Magento Open Sourc
 
 ## Just want to try it?
 
-A ready-to-run container with Mage-OS 4.0, English sample products, a category, a CMS page and a block, store views for German (Switzerland), French (Switzerland) and Italian (Switzerland), and this module is in `demo/`. It is also what runs the public Supertext demo. See the *Demo* section of the [developer guide](DEVELOPER.md#demo-railway).
+A ready-to-run container with Mage-OS 4.1, English sample products, a category, a CMS page and a block, store views for German (Switzerland), French (Switzerland) and Italian (Switzerland), and this module is in `demo/`. It is also what runs the public Supertext demo. See the *Demo* section of the [developer guide](DEVELOPER.md#demo-railway).
 
 ## Requirements
 
 | | |
 | --- | --- |
-| Magento | Mage-OS 3.6 (Magento 2.4.9) and Mage-OS 4.0 tested; Magento Open Source and Adobe Commerce 2.4.7–2.4.9, Mage-OS 1.x–3.x supported, not yet tested. Mage-OS 4.0 needs PHP 8.3 or later |
+| Magento | Mage-OS 3.6 (Magento 2.4.9), 4.0 and 4.1 tested; Magento Open Source and Adobe Commerce 2.4.7–2.4.9, Mage-OS 1.x–3.x supported, not yet tested. Mage-OS 4 needs PHP 8.3 or later |
 | PHP | Whatever your Magento version needs (8.2–8.5), with `ext-curl` (Magento requires it too) |
 | Store setup | A store view per language, each with its locale and, where the locale has no Supertext default, its Supertext language (step 3) |
 | Supertext | An account with an API key, see [Get a Supertext account and API key](#get-a-supertext-account-and-api-key) |

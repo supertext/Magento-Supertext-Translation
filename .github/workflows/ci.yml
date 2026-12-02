@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mageos: ['3.6.0', '4.0.0']
+        mageos: ['3.6.0', '4.1.0']
     env:
       MAGEOS_VERSION: ${{ matrix.mageos }}
       COMPOSER_MEMORY_LIMIT: -1
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mageos: ['3.6.0', '4.0.0']
+        mageos: ['3.6.0', '4.1.0']
     env:
       MAGEOS_VERSION: ${{ matrix.mageos }}
       DEMO_ADMIN_EMAIL: admin@example.com
