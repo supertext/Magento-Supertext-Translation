@@ -5,7 +5,7 @@
 # Everything persistent is in MySQL (DATABASE_URL), including app/etc/env.php; the search
 # index lives in Elasticsearch and is rebuilt on every start. See docs/DEVELOPER.md -> Demo.
 
-FROM php:8.6-apache@sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff AS base
+FROM php:8.3-apache@sha256:28e8ffe3a7265b554113c252d42f1367edcc7f2d4d925f87c31b8529e1e58fcd AS base
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \

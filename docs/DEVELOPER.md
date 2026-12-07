@@ -347,6 +347,8 @@ Dependabot (`.github/dependabot.yml`) opens weekly pull requests: minor and patc
 
 `.github/workflows/dependabot-merge.yml` merges a minor or patch package update by itself once every other check on its pull request has passed (it waits up to 85 minutes and leaves the pull request alone if a check fails). GitHub Actions updates and majors stay for a person: the workflow's built-in token can't merge changes to workflow files, and a major needs a decision. Merges by the workflow don't start CI on `main`; the weekly health check looks at `main`.
 
+The demo's base image `php` is pinned to `php:8.3-apache`; Dependabot updates its digest but not the PHP line (8.3 → 8.4 …), which is ignored in `.github/dependabot.yml`: a new line has to be one Mage-OS supports (up to 8.5) and the extensions have to build on it. `php:8.6-apache` broke the demo build in December 2026 (`docker-php-ext-install … opcache` fails, and Magento doesn't support PHP 8.6).
+
 ## Releasing
 
 Releases are published by `.github/workflows/release.yml` when the version is officially bumped; nobody tags or creates releases by hand.
