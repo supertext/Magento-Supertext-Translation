@@ -16,7 +16,7 @@ trap 'rm -rf "$TMP"' EXIT
 if [ -n "${PLUGIN_HEALTH_DIR:-}" ]; then
     SRC="$PLUGIN_HEALTH_DIR"
 else
-    git clone --quiet https://github.com/Supertext/Commando-Center-Supertext-Translation "$TMP/center"
+    git clone --quiet https://github.com/Supertext/PluginHealth-Supertext-Translation "$TMP/center"
     git -C "$TMP/center" -c advice.detachedHead=false checkout --quiet "$REF"
     SRC="$TMP/center"
 fi
@@ -53,10 +53,10 @@ EOF
 cat > "$DEST/README.md" <<EOF
 # Supertext Plugin Health (bundled copy)
 
-PHP part of [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health)
+PHP part of [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health)
 $VERSION, commit \`$COMMIT\`, namespace \`Supertext\\PluginHealth\` (unchanged).
 
-Don't edit these files: fix them in Commando-Center-Supertext-Translation/plugin-health, then run
+Don't edit these files: fix them in PluginHealth-Supertext-Translation/plugin-health, then run
 \`scripts/vendor-plugin-health.sh\`.
 EOF
 if [ -n "$(grep -rL --include='*.php' '^namespace Supertext\\PluginHealth' "$DEST/src")" ]; then
