@@ -1,5 +1,7 @@
 # Supertext Translation for Magento
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17903/badge)](https://www.bestpractices.dev/projects/17903)
+
 Translate Magento products, categories, CMS pages and blocks into your store views' languages with **Supertext AI**, straight from the admin lists and edit pages. Works with Magento Open Source, Adobe Commerce and Mage-OS.
 
 ![Demo: in the Magento admin, an editor opens the English product “Dark chocolate praline box”, clicks Translate with Supertext, keeps the German and French store views, clicks Translate and opens the product in the store view Deutsch (Schweiz), now named “Pralinenbox mit dunkler Schokolade”](docs/images/demo.gif)
@@ -122,6 +124,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=magento): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
