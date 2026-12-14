@@ -61,6 +61,13 @@ jobs:
           tools: composer:v2
       - name: Download Mage-OS and the PHPStan tooling
         run: |
+          # Mage-OS requires predis/predis ^2.0 and every 2.x version has open advisories, so Composer's
+          # advisory blocking refuses to install Mage-OS. The test site uses no Redis: ignore predis there.
+          composer_home="$(composer config --global home)"; mkdir -p "$composer_home"
+          # shellcheck disable=SC2016 # PHP code in single quotes on purpose
+          php -r '$f = $argv[1]; $c = is_file($f) ? json_decode(file_get_contents($f), true) : [];
+            $c["config"]["policy"]["advisories"]["ignore"] = ["predis/predis"];
+            file_put_contents($f, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));' "$composer_home/config.json"
           composer create-project --no-interaction --no-progress --no-dev --repository-url=https://repo.mage-os.org/ "mage-os/project-community-edition:$MAGEOS_VERSION" site
           cd site
           # The project's own dev packages (test tooling, PHPStan 1) block PHPStan 2 and aren't installed: drop them.
@@ -130,7 +137,15 @@ jobs:
       - name: Start the stand-in API
         run: nohup node module/tests/docs/stand-in.mjs > standin.log 2>&1 &
       - name: Download Mage-OS
-        run: composer create-project --no-interaction --no-progress --no-dev --repository-url=https://repo.mage-os.org/ "mage-os/project-community-edition:$MAGEOS_VERSION" site
+        run: |
+          # Mage-OS requires predis/predis ^2.0 and every 2.x version has open advisories, so Composer's
+          # advisory blocking refuses to install Mage-OS. The test site uses no Redis: ignore predis there.
+          composer_home="$(composer config --global home)"; mkdir -p "$composer_home"
+          # shellcheck disable=SC2016 # PHP code in single quotes on purpose
+          php -r '$f = $argv[1]; $c = is_file($f) ? json_decode(file_get_contents($f), true) : [];
+            $c["config"]["policy"]["advisories"]["ignore"] = ["predis/predis"];
+            file_put_contents($f, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));' "$composer_home/config.json"
+          composer create-project --no-interaction --no-progress --no-dev --repository-url=https://repo.mage-os.org/ "mage-os/project-community-edition:$MAGEOS_VERSION" site
       - name: Add the module
         run: |
           mkdir -p site/app/code/Supertext/Translation
