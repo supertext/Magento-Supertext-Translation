@@ -171,7 +171,11 @@ Protocol: [PluginHealth-Supertext-Translation](https://github.com/Supertext/Plug
 
 ## Local development
 
-Mage-OS installs without Adobe Marketplace keys (Magento Open Source from `repo.magento.com` needs them). With Docker for MySQL and Elasticsearch:
+Mage-OS installs without Adobe Marketplace keys (Magento Open Source from `repo.magento.com` needs them).
+
+Mage-OS 3.6 and 4.1 require `predis/predis` ^2.0, and every 2.x version has open security advisories (December 2026), so current Composer versions refuse to install Mage-OS ("affected by security advisories"). For a local or test site without Redis, ignore predis in Composer's global config first: `{"config": {"policy": {"advisories": {"ignore": ["predis/predis"]}}}}` in `$(composer config --global home)/config.json`. CI (`ci.yml`) and `demo/Dockerfile` do the same; a shop that uses Redis through predis needs Mage-OS to move to a fixed predis.
+
+With Docker for MySQL and Elasticsearch:
 
 ```bash
 docker run -d --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=magento mysql:8.4
