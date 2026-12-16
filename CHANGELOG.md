@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
-- Added: support for Mage-OS 4.1: the demo and CI install Mage-OS 4.1.0 instead of 4.0.0 (CI still tests Mage-OS 3.6.0 too).
+- Added: support for Mage-OS 4.1 and 4.2: the demo and CI install Mage-OS 4.2.0 instead of 4.0.0 (CI still tests Mage-OS 3.6.0 too).
 
 ## 1.1.0 — 2026-11-26
 

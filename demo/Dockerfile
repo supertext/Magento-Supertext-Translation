@@ -20,13 +20,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # --- Mage-OS, downloaded at build time (no Adobe Marketplace keys needed) ---------------
 FROM base AS magento
-ARG MAGEOS_VERSION=4.1.0
+ARG MAGEOS_VERSION=4.2.0
 ENV COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_MEMORY_LIMIT=-1
-# Mage-OS requires predis/predis ^2.0 and every 2.x version has open advisories (December 2026), so
-# Composer's advisory blocking refuses to install it. The demo uses no Redis: ignore predis here.
-RUN mkdir -p /root/.composer \
- && printf '%s\n' '{"config": {"policy": {"advisories": {"ignore": ["predis/predis"]}}}}' > /root/.composer/config.json \
- && composer create-project --no-interaction --no-progress --no-dev \
+RUN composer create-project --no-interaction --no-progress --no-dev \
       --repository-url=https://repo.mage-os.org/ "mage-os/project-community-edition:${MAGEOS_VERSION}" /var/www/magento \
  && rm -rf /root/.composer/cache /root/.cache/composer
 

@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mageos: ['3.6.0', '4.1.0']
+        mageos: ['3.6.0', '4.2.0']
     env:
       MAGEOS_VERSION: ${{ matrix.mageos }}
       COMPOSER_MEMORY_LIMIT: -1
@@ -61,8 +61,8 @@ jobs:
           tools: composer:v2
       - name: Download Mage-OS and the PHPStan tooling
         run: |
-          # Mage-OS requires predis/predis ^2.0 and every 2.x version has open advisories, so Composer's
-          # advisory blocking refuses to install Mage-OS. The test site uses no Redis: ignore predis there.
+          # Mage-OS 3.6 requires predis/predis ^2.0 (4.2: ^3.8) and every 2.x version has open advisories, so Composer's
+          # advisory blocking refuses to install it. The test site uses no Redis: ignore predis there.
           composer_home="$(composer config --global home)"; mkdir -p "$composer_home"
           # shellcheck disable=SC2016 # PHP code in single quotes on purpose
           php -r '$f = $argv[1]; $c = is_file($f) ? json_decode(file_get_contents($f), true) : [];
@@ -92,7 +92,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mageos: ['3.6.0', '4.1.0']
+        mageos: ['3.6.0', '4.2.0']
     env:
       MAGEOS_VERSION: ${{ matrix.mageos }}
       DEMO_ADMIN_EMAIL: admin@example.com
@@ -138,8 +138,8 @@ jobs:
         run: nohup node module/tests/docs/stand-in.mjs > standin.log 2>&1 &
       - name: Download Mage-OS
         run: |
-          # Mage-OS requires predis/predis ^2.0 and every 2.x version has open advisories, so Composer's
-          # advisory blocking refuses to install Mage-OS. The test site uses no Redis: ignore predis there.
+          # Mage-OS 3.6 requires predis/predis ^2.0 (4.2: ^3.8) and every 2.x version has open advisories, so Composer's
+          # advisory blocking refuses to install it. The test site uses no Redis: ignore predis there.
           composer_home="$(composer config --global home)"; mkdir -p "$composer_home"
           # shellcheck disable=SC2016 # PHP code in single quotes on purpose
           php -r '$f = $argv[1]; $c = is_file($f) ? json_decode(file_get_contents($f), true) : [];
