@@ -34,6 +34,8 @@ final class Reporting
 {
     /** The module's GitHub repository name, as the center expects it. */
     public const PLUGIN_NAME = 'Magento-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'magento-supertext-translation';
 
     public const SYSTEM_NAME = 'Magento';
 
@@ -90,7 +92,7 @@ final class Reporting
     /** The answer of the public ping endpoint (status, headers and body as Plugin Health returns them). */
     public static function ping(?string $challenge, bool $enabled): PingResponse
     {
-        return InstallationReporter::pingResponse($challenge, self::PLUGIN_NAME, $enabled);
+        return InstallationReporter::pingResponse($challenge, self::PLUGIN_SLUG, $enabled);
     }
 
     /** The ping endpoint's URL for a shop's base link URL ("https://shop.ch/" or "https://shop.ch/index.php/"). */
@@ -170,7 +172,7 @@ final class Reporting
         return new InstallationReporter(
             enabled: $this->enabled && $this->siteUrl !== null,
             siteUrl: $this->siteUrl ?? '',
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $this->pluginVersion,
             systemName: $this->systemName,
             keyChecker: new CallableKeyChecker(

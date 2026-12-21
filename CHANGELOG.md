@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Changed: version reports and the ping answer name the plugin by its slug, `magento-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Magento-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Added: support for Mage-OS 4.1 and 4.2: the demo and CI install Mage-OS 4.2.0 instead of 4.0.0 (CI still tests Mage-OS 3.6.0 too).
 
 ## 1.1.0 — 2026-11-26

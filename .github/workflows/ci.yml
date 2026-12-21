@@ -201,7 +201,7 @@ jobs:
         run: |
           reports=$(curl -fsS http://127.0.0.1:8765/reports)
           echo "$reports"
-          echo "$reports" | jq -e 'map(select(.event == "installed" and .plugin.name == "Magento-Supertext-Translation" and .api_key_check.status == "ok" and (.callback.url | endswith("/supertext/ping")))) | length == 1'
+          echo "$reports" | jq -e 'map(select(.event == "installed" and .plugin.name == "magento-supertext-translation" and .api_key_check.status == "ok" and (.callback.url | endswith("/supertext/ping")))) | length == 1'
           if grep -qF 'ci-key' <<< "$reports"; then echo "API key in a report" >&2; exit 1; fi
           test "$(mysql -h127.0.0.1 -uroot -proot magento -N -e "SELECT COUNT(*) FROM flag WHERE flag_code='supertext_reporter'" 2>/dev/null)" = "1"
           # The storefront through PHP's built-in server (Magento's phpserver/router.php).
@@ -210,7 +210,7 @@ jobs:
           sleep 3
           ping=$(curl -sS -D ../headers.txt 'http://127.0.0.1:8082/supertext/ping?challenge=ci-challenge-0123456789')
           echo "$ping"; cat ../headers.txt
-          test "$ping" = '{"ok":true,"plugin":"Magento-Supertext-Translation","challenge":"ci-challenge-0123456789"}'
+          test "$ping" = '{"ok":true,"plugin":"magento-supertext-translation","challenge":"ci-challenge-0123456789"}'
           grep -qi '^cache-control: no-store' ../headers.txt
           test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8082/supertext/ping?challenge=bad')" = 400
       - if: failure()
