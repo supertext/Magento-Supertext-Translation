@@ -158,7 +158,7 @@ jobs:
             --search-engine=elasticsearch8 --elasticsearch-host=127.0.0.1 --elasticsearch-port=9200 \
             --admin-firstname=CI --admin-lastname=Installer --admin-user=ci --admin-email=ci@supertext-demo.invalid \
             --admin-password=Ci-Installer-2026 --language=en_US --currency=CHF --timezone=Europe/Zurich --use-rewrites=1
-          php bin/magento module:status Supertext_Translation | grep -q enabled
+          grep -q enabled <<< "$(php bin/magento module:status Supertext_Translation)"
       - name: 'Demo setup (twice: the second run changes nothing)'
         working-directory: site
         run: |
@@ -183,19 +183,19 @@ jobs:
           de=$(store de_ch); fr=$(store fr_ch); it=$(store it_ch)
           test "$(q "SELECT value FROM catalog_product_entity_varchar WHERE entity_id=$product AND store_id=$de AND attribute_id=$(attr name 4)")" = "Pralinenbox mit dunkler Schokolade"
           test "$(q "SELECT value FROM catalog_product_entity_varchar WHERE entity_id=$product AND store_id=$de AND attribute_id=$(attr url_key 4)")" = "pralinenbox-mit-dunkler-schokolade"
-          q "SELECT value FROM catalog_product_entity_text WHERE entity_id=$product AND store_id=$de AND attribute_id=$(attr description 4)" | grep -q '<strong>Berner</strong>'
+          grep -q '<strong>Berner</strong>' <<< "$(q "SELECT value FROM catalog_product_entity_text WHERE entity_id=$product AND store_id=$de AND attribute_id=$(attr description 4)")"
           test "$(q "SELECT COUNT(*) FROM url_rewrite WHERE entity_type='product' AND entity_id=$product AND store_id=$de AND request_path='pralinenbox-mit-dunkler-schokolade.html'")" = "1"
           test "$(q "SELECT value FROM catalog_category_entity_varchar WHERE entity_id=$category AND store_id=$de AND attribute_id=$(attr name 3)")" = "Schweizer Schokolade"
           test "$(q "SELECT p.title FROM cms_page p JOIN cms_page_store s USING(page_id) WHERE p.identifier='delivery-and-returns' AND s.store_id=$fr")" = "Livraison et retours"
-          q "SELECT content FROM cms_page p JOIN cms_page_store s USING(page_id) WHERE p.identifier='delivery-and-returns' AND s.store_id=$fr" | grep -q 'data-content-type="row"'
-          q "SELECT content FROM cms_block b JOIN cms_block_store s USING(block_id) WHERE b.identifier='chocolate-promo' AND s.store_id=$it" | grep -qF '{{config path="general/store_information/name"}}'
+          grep -q 'data-content-type="row"' <<< "$(q "SELECT content FROM cms_page p JOIN cms_page_store s USING(page_id) WHERE p.identifier='delivery-and-returns' AND s.store_id=$fr")"
+          grep -qF '{{config path="general/store_information/name"}}' <<< "$(q "SELECT content FROM cms_block b JOIN cms_block_store s USING(block_id) WHERE b.identifier='chocolate-promo' AND s.store_id=$it")"
           test "$(q "SELECT COUNT(*) FROM supertext_translation_link")" = "2"
           test "$(q "SELECT COUNT(*) FROM admin_user")" = "2"
       - name: Second run skips existing translations
         working-directory: site
         run: |
           product=$(mysql -h127.0.0.1 -uroot -proot magento -N -e "SELECT entity_id FROM catalog_product_entity WHERE sku='ST-DEMO-PRALINES'" 2>/dev/null)
-          php bin/magento supertext:translate product "$product" | grep -c skipped | grep -q 3
+          test "$(php bin/magento supertext:translate product "$product" | grep -c skipped)" = 3
       - name: Commando Center (version report to the stand-in, public ping)
         working-directory: site
         run: |

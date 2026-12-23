@@ -1,18 +1,18 @@
-# Supertext Magento demo: Mage-OS 4.0 (Magento Open Source 2.4.9 compatible) + this module,
+# Supertext Magento demo: Mage-OS 4.2 (Magento Open Source 2.4.9 compatible) + this module,
 # with store views for German (CH), French (CH) and Italian (CH).
 # Build context is the repository root:
 #   docker build -f demo/Dockerfile -t supertext-magento-demo .
 # Everything persistent is in MySQL (DATABASE_URL), including app/etc/env.php; the search
 # index lives in Elasticsearch and is rebuilt on every start. See docs/DEVELOPER.md -> Demo.
 
-FROM php:8.3-apache@sha256:28e8ffe3a7265b554113c252d42f1367edcc7f2d4d925f87c31b8529e1e58fcd AS base
+FROM php:8.5-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e AS base
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       libicu-dev libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libwebp-dev libxslt1-dev \
       default-mysql-client git unzip curl ca-certificates \
  && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
- && docker-php-ext-install -j"$(nproc)" bcmath gd intl pdo_mysql soap sockets xsl zip opcache ftp \
+ && docker-php-ext-install -j"$(nproc)" bcmath gd intl pdo_mysql soap sockets xsl zip ftp \
  && a2enmod rewrite headers expires deflate \
  && rm -rf /var/lib/apt/lists/*
 
